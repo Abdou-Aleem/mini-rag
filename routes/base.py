@@ -7,4 +7,4 @@ base_router = APIRouter(
 
 @base_router.get("/")
 def welcome_endpoint():
-    return {"message": "Hello wWorld"}
+    return {"message": "Hello World"}
