@@ -1,15 +1,16 @@
-import os
-
-from dotenv import load_dotenv
 from fastapi import FastAPI
 
-from routes.base import base_router
+from src.routes.base import base_router
+from src.routes.data import data_router
+from src.helpers.config import get_settings
 
-load_dotenv()
+
+settings = get_settings()
 
 app = FastAPI(
-    title=os.getenv("APP_NAME"),
-    version=os.getenv("APP_VERSION")
+    title=settings.app_name,
+    version=settings.app_version
 )
 
 app.include_router(base_router)
+app.include_router(data_router)
